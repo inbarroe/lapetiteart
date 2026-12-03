@@ -32,7 +32,7 @@ const fields = [
 async function saveRequest(r: ValidRequest): Promise<boolean> {
   const db = getDb();
   if (!db) {
-    console.warn("[requests] Supabase is not configured; request not saved", r);
+      console.warn("[requests] Supabase is not configured; request not saved");
     return false;
   }
   const { error } = await db.from("requests").insert({
@@ -77,7 +77,7 @@ export async function submitRequest(_prev: RequestFormState, formData: FormData)
   // Lets the form be tried locally before Supabase and Resend are set up.
   const configured = getDb() !== null || Boolean(process.env.RESEND_API_KEY && process.env.NOTIFY_EMAIL);
   if (!configured && process.env.NODE_ENV !== "production") {
-    console.info("[requests] dev mode, nothing configured; request:", parsed.data);
+    console.info("[requests] dev mode, nothing configured");
     return { status: "success" };
   }
 
