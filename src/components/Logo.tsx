@@ -1,15 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
+import logo from "@/assets/logo.webp";
 import { site } from "@/lib/site";
 
-// Text wordmark until the original logo file is added to /public.
 export function Logo() {
   return (
-    <Link href="/" className="flex flex-col items-center leading-none" aria-label={`${site.name} – לדף הבית`}>
-      <span className="text-[0.65rem] text-brown-soft">{site.tagline}</span>
-      <span dir="ltr" className="font-display text-xl tracking-wide text-brown">
-        LA PETITE ART
-      </span>
-      <span className="text-[0.65rem] text-brown-soft">by Tami</span>
+    <Link href="/" className="block shrink-0" aria-label={`${site.name} – לדף הבית`}>
+      <Image src={logo} alt="" width={64} height={64} priority className="h-16 w-16 rounded-full" />
     </Link>
   );
 }

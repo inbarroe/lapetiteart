@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Bunting } from "@/components/Bunting";
+import { PhotoGrid } from "@/components/PageParts";
+import { photos } from "@/lib/photos";
 import { site, whatsappLink } from "@/lib/site";
 
 const offerings = [
@@ -66,6 +68,15 @@ export default function Home() {
       </section>
 
       <Bunting className="opacity-90" />
+
+      <section aria-label="עבודות מהסטודיו" className="mx-auto max-w-6xl px-4 pt-12">
+        <PhotoGrid items={[photos.fairyHouses, photos.wizardSuitcasesKids, photos.candyShop, photos.flowerGarden]} />
+        <p className="mt-5 text-center">
+          <Link href="/gallery" className="font-semibold underline-offset-4 hover:underline">
+            לכל הגלריה ←
+          </Link>
+        </p>
+      </section>
 
       <section aria-labelledby="offerings" className="mx-auto max-w-6xl px-4 py-14">
         <h2 id="offerings" className="text-center font-display text-3xl">

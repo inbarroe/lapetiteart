@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Cards, Checklist, CtaBanner, Faq, PageHeader, PhotoPlaceholder, Section, Steps } from "@/components/PageParts";
+import { Cards, Checklist, CtaBanner, Faq, PageHeader, PhotoGrid, Section, Steps } from "@/components/PageParts";
+import { photos } from "@/lib/photos";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -52,11 +53,7 @@ export default function BirthdaysPage() {
         title="בוחרים נושא"
         intro="אפשר להתאים את הפרויקט לנושא שהילד/ה אוהבים. הנה כמה רעיונות – ונשמח לשמוע את שלכם."
       >
-        <div className="grid gap-5 sm:grid-cols-3">
-          <PhotoPlaceholder label="חנות צעצועים" />
-          <PhotoPlaceholder label="מטבח קטנטן" />
-          <PhotoPlaceholder label="חדר חלומות" />
-        </div>
+        <PhotoGrid items={[photos.wizardSuitcasesKids, photos.candyStallParty, photos.kidHoldingCinema]} />
       </Section>
 
       <Section id="included" title="מה כלול?" tinted>

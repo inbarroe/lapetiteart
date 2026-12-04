@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Checklist, CtaBanner, PageHeader, PhotoPlaceholder, Section } from "@/components/PageParts";
+import { Checklist, CtaBanner, PageHeader, PhotoGrid, Section } from "@/components/PageParts";
+import { photos } from "@/lib/photos";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,11 +18,7 @@ export default function StudioPage() {
       />
 
       <Section id="photos" title="הצצה לסטודיו">
-        <div className="grid gap-5 sm:grid-cols-3">
-          <PhotoPlaceholder label="פינת העבודה" />
-          <PhotoPlaceholder label="המיניאטורות על המדפים" />
-          <PhotoPlaceholder label="שולחן מוכן לאירוע" />
-        </div>
+        <PhotoGrid items={[photos.studio, photos.artRoom, photos.cakeDomeKitchen]} />
       </Section>
 
       <Section id="happens" title="מה קורה בסטודיו?" tinted>

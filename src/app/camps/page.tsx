@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Cards, Checklist, CtaBanner, Faq, PageHeader, PhotoPlaceholder, Section, Steps } from "@/components/PageParts";
+import { Cards, Checklist, CtaBanner, Faq, PageHeader, PhotoGrid, Section, Steps } from "@/components/PageParts";
+import { photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "קייטנות",
@@ -54,12 +55,8 @@ export default function CampsPage() {
         />
       </Section>
 
-      <Section id="gallery" title="תוצרים מקייטנות קודמות" tinted>
-        <div className="grid gap-5 sm:grid-cols-3">
-          <PhotoPlaceholder label="תוצר מהקייטנה" />
-          <PhotoPlaceholder label="תוצר מהקייטנה" />
-          <PhotoPlaceholder label="ילדים בעבודה" />
-        </div>
+      <Section id="gallery" title="דוגמאות לפרויקטים" tinted>
+        <PhotoGrid items={[photos.kidsCactusGardens, photos.candyShop, photos.halloweenWitches]} />
       </Section>
 
       <Section id="included" title="מה כלול?">

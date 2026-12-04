@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Cards, CtaBanner, Faq, PageHeader, Section, Steps } from "@/components/PageParts";
+import { Cards, CtaBanner, Faq, PageHeader, PhotoGrid, Section, Steps } from "@/components/PageParts";
+import { photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "סדנאות",
@@ -50,7 +51,11 @@ export default function WorkshopsPage() {
         />
       </Section>
 
-      <Section id="how" title="איך זה עובד?" tinted>
+      <Section id="examples" title="דוגמאות לפרויקטים" tinted>
+        <PhotoGrid items={[photos.coffeeCorner, photos.flowerGarden, photos.fairyHouses, photos.coffeeMugCafe]} />
+      </Section>
+
+      <Section id="how" title="איך זה עובד?">
         <Steps
           items={[
             { title: "מספרים לי על האירוע", text: "מי משתתף, כמה, איפה ומתי – בטופס או בוואטסאפ." },
@@ -60,7 +65,7 @@ export default function WorkshopsPage() {
         />
       </Section>
 
-      <Section id="faq" title="שאלות נפוצות">
+      <Section id="faq" title="שאלות נפוצות" tinted>
         <Faq
           items={[
             {

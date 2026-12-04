@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Bunting } from "@/components/Bunting";
+import type { Photo } from "@/lib/photos";
 import { whatsappLink } from "@/lib/site";
 
 // Building blocks shared by the content pages (birthdays, camps, workshops…).
@@ -156,7 +158,27 @@ export function CtaBanner({ title, text, whatsappMessage }: { title: string; tex
   );
 }
 
-// Stand-in until Tami's photos are added.
+// A row of photos cropped to the same shape.
+export function PhotoGrid({ items }: { items: Photo[] }) {
+  return (
+    <ul className={`grid gap-5 ${items.length === 4 ? "grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
+      {items.map((photo) => (
+        <li key={photo.src.src} className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-paper ring-1 ring-brown/10">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            placeholder="blur"
+            sizes="(min-width: 1024px) 320px, (min-width: 640px) 33vw, 100vw"
+            className="object-cover"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Stand-in for photos we don't have yet.
 export function PhotoPlaceholder({ label }: { label: string }) {
   return (
     <div className="flex aspect-[4/3] items-center justify-center rounded-3xl border-2 border-dashed border-brown/20 bg-paper p-6 text-center text-brown-soft">
