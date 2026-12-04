@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Cards, CtaBanner, PhotoPlaceholder, Section } from "@/components/PageParts";
+import Image from "next/image";
+import { Cards, CtaBanner, Section } from "@/components/PageParts";
+import { photos } from "@/lib/photos";
 import { Bunting } from "@/components/Bunting";
 import { site } from "@/lib/site";
 
@@ -26,7 +28,14 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        <PhotoPlaceholder label="תמונה של תמי בסטודיו" />
+        {/* TODO: swap for a photo of Tami once we have one. */}
+        <Image
+          src={photos.artRoom.src}
+          alt={photos.artRoom.alt}
+          placeholder="blur"
+          sizes="(min-width: 768px) 480px, 100vw"
+          className="h-auto w-full rounded-3xl ring-1 ring-brown/10"
+        />
       </section>
 
       <Bunting />
