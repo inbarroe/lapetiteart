@@ -24,14 +24,18 @@ export async function GET(request: Request) {
     return Response.json({ ok: false, error: "Supabase is not configured" }, { status: 500 });
   }
 
-  const { error, status } = await db.from("requests").select("id", { count: "exact", head: true });
+  // Log this run. A write counts as activity, and the table shows when the job ran.
+  const { error, status } = await db.from("keepalive_runs").insert({});
   if (error) {
-    // HEAD requests come back without a message, so report the status too
+    // Some errors come back without a message, so report the status too
     // (e.g. 521 while the project is paused).
     const message = error.message || `Supabase responded with status ${status}`;
-    console.error("[keepalive] query failed:", message);
+    console.error("[keepalive] insert failed:", message);
     return Response.json({ ok: false, error: message }, { status: 500 });
   }
+
+  const monthAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  await db.from("keepalive_runs").delete().lt("ran_at", monthAgo);
 
   return Response.json({ ok: true });
 }
